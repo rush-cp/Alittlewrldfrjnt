@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10090c">
+<title>A Little World For Jannat</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+:root{--bg:#10090c;--wine:#541c2c;--rose:#d98b9d;--gold:#d9b779;--cream:#f5e9df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#351521 0%,#180d12 43%,#090709 100%);color:var(--cream);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}.petal{position:absolute;top:-40px;width:13px;height:19px;background:linear-gradient(135deg,#f4c2ca,#9b344f);border-radius:90% 10% 90% 10%;opacity:.7;animation:fall linear infinite;filter:drop-shadow(0 0 5px #d77a91)}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(720deg)}}
+.page{display:none;min-height:100svh;position:relative;padding:28px 20px 60px}.page.active{display:flex;align-items:center;justify-content:center;animation:appear 1s ease both}@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.frame{width:min(760px,100%);text-align:center;border:1px solid rgba(217,183,121,.35);padding:clamp(30px,7vw,70px) clamp(20px,6vw,60px);position:relative;background:linear-gradient(145deg,rgba(44,20,29,.62),rgba(10,8,10,.72));box-shadow:0 25px 100px #0008;backdrop-filter:blur(8px)}
+.frame:before,.frame:after{content:"✦";position:absolute;color:var(--gold);font-size:18px}.frame:before{top:14px;left:17px}.frame:after{bottom:14px;right:17px}
+.eyebrow{letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-size:10px;margin-bottom:25px}
+h1,h2,.script{font-family:'Cormorant Garamond',serif;font-weight:400}h1{font-size:clamp(56px,12vw,105px);line-height:.88;margin:0;color:#f6e9df}h1 span{display:block;color:var(--rose);font-style:italic;font-size:.9em;margin-top:10px}.sub{color:#cbb8b4;font-size:13px;letter-spacing:2px;margin:25px 0 36px}
+.rule{width:65px;height:1px;background:var(--gold);margin:28px auto}.date{font-family:'Cormorant Garamond',serif;font-size:25px;color:var(--gold);letter-spacing:3px}
+.btn{border:1px solid var(--gold);background:linear-gradient(120deg,#6b293b,#391724);color:#fff1e9;padding:15px 27px;letter-spacing:2px;text-transform:uppercase;font-size:10px;cursor:pointer;transition:.3s}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #a84b6855;background:#713047}
+.small{font-size:11px;color:#a99596;letter-spacing:1px;margin-top:25px}
+.letter{max-width:640px;margin:auto;text-align:left}.letter h2{text-align:center;font-size:clamp(42px,8vw,68px);color:var(--rose);line-height:1;margin:0 0 10px}.letter .to{text-align:center;color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:10px;margin-bottom:32px}
+.letter p{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3.5vw,25px);line-height:1.55;color:#eadbd5;margin:17px 0}.signature{text-align:right;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:25px;font-style:italic;margin-top:30px}
+.nav{display:flex;justify-content:center;gap:12px;margin-top:35px;flex-wrap:wrap}.back{background:transparent}
+.rose-mark{font-size:32px;color:var(--rose);margin-bottom:22px;font-family:serif}
+@media(max-width:480px){.frame{padding:48px 22px}.eyebrow{letter-spacing:3px}.letter p{font-size:21px}}
+</style>
+</head>
+<body>
+<div id="petals"></div>
+<main>
+<section class="page active" id="page1">
+ <div class="frame">
+  <div class="eyebrow">A little something, made with care</div>
+  <div class="rose-mark">❧</div>
+  <h1>A Little World <span>For Jannat</span></h1>
+  <div class="rule"></div>
+  <div class="date">20 · 12 · 2026</div>
+  <p class="sub">A DAY AS BEAUTIFUL AS YOUR NAME</p>
+  <button class="btn" onclick="showPage(2)">Open your little surprise</button>
+  <div class="small">A page made just for you</div>
+ </div>
+</section>
+<section class="page" id="page2">
+ <div class="frame">
+  <div class="letter">
+   <div class="to">On your special day</div>
+   <h2>Happy Birthday,<br>Jannat.</h2>
+   <div class="rule"></div>
+   <p>I don't know if I still have a place in your life, but you will always have a special place in my heart.</p>
+   <p>Some people become memories, but some people remain feelings. And no matter how much time passes, I will always wish beautiful things for you.</p>
+   <p>I hope this new year of your life brings you endless smiles, peaceful days, kind people and everything your heart quietly wishes for.</p>
+   <p>No expectations, no complaints. Just a little birthday wish from someone who still wishes the very best for you.</p>
+   <p>Keep shining, Jannat. May life be gentle with you, today and always.</p>
+   <div class="signature">With warm wishes, always.</div>
+  </div>
+  <div class="nav">
+   <button class="btn back" onclick="showPage(1)">Back</button>
+   <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Read again</button>
+  </div>
+ </div>
+</section>
+</main>
+<script>
+function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+const holder=document.getElementById('petals');
+for(let i=0;i<28;i++){const e=document.createElement('i');e.className='petal';e.style.left=Math.random()*100+'%';e.style.animationDuration=(9+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*18)+'s';e.style.setProperty('--drift',(Math.random()*180-90)+'px');e.style.transform='scale('+(0.55+Math.random()*.8)+')';holder.appendChild(e);}
+</script>
+</body>
+</html>
